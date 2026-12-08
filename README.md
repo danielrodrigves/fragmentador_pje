@@ -69,7 +69,7 @@ AUTORIA E LICENÇA
 -----------------
 
 Aplicação desenvolvida por Daniel O. Rodrigues (Natal, RN, Brasil).
-GitHub: https://github.com/danielrodrigves/fatiador_pje
+GitHub: https://github.com/danielrodrigves/fragmentador_pje
 
 Obs.: Este projeto foi desenvolvido com o auxílio de IA.
 Distribuído sob a licença MIT. Consulte o arquivo LICENSE para mais detalhes.
