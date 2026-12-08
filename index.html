@@ -142,7 +142,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       --tab-bg: #dde3e3;
       --table-head: #e1e8e8;
       --row-hover: #edf4f4;
-      --outline-hover: #e1e8e8;
+      --btn-sec-bg: #e2eded;
+      --btn-sec-border: #6c9697;
+      --btn-sec-text: #073234;
+      --btn-sec-hover-bg: #0b4648;
+      --btn-sec-hover-border: #073032;
+      --btn-sec-hover-text: #ffffff;
       --dragover-bg: #e2f2f2;
       --pill-bg: #e2e7e7;
       --code-bg: #e1e7e7;
@@ -156,8 +161,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       --err-border: #f87171;
       --warn-bg: #f5ecd7;
       --warn-text: #7c4d08;
-      --ok-bg: #d7efee;
-      --ok-text: #084446;
+      --ok-bg: #d4eceb;
+      --ok-text: #06393b;
+      --ok-border: #126b6e;
       --log-bg: #111414;
       --log-text: #e6ebeb;
       --log-border: #252d2d;
@@ -183,7 +189,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       --tab-bg: #1c2222;
       --table-head: #202929;
       --row-hover: #1d2727;
-      --outline-hover: #243030;
+      --btn-sec-bg: #203131;
+      --btn-sec-border: #48797a;
+      --btn-sec-text: #d7f5f4;
+      --btn-sec-hover-bg: #187d80;
+      --btn-sec-hover-border: #5fd0ce;
+      --btn-sec-hover-text: #ffffff;
       --dragover-bg: #102a2b;
       --pill-bg: #252e2e;
       --code-bg: #253030;
@@ -197,8 +208,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       --err-border: #991b1b;
       --warn-bg: #332811;
       --warn-text: #f6d365;
-      --ok-bg: #0d3436;
-      --ok-text: #7ee2df;
+      --ok-bg: #0e3a3c;
+      --ok-text: #a5f0ee;
+      --ok-border: #3da9a6;
       --log-bg: #070909;
       --log-text: #e4eaea;
       --log-border: #242e2e;
@@ -313,15 +325,6 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       min-height: 1.3em;
     }
 
-    @keyframes piscarAlertaBanner {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0; }
-    }
-
-    .piscar-7 {
-      animation: piscarAlertaBanner 0.55s ease-in-out 7;
-    }
-
     .header-actions {
       display: flex;
       flex-wrap: wrap;
@@ -417,7 +420,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       color: #ffffff;
     }
 
-    /* Cursores do efeito datilografia */
+    /* Cursores do efeito datilografia e piscar 3x dos avisos vermelhos */
     @keyframes piscarCursor {
       0%, 49% { opacity: 1; }
       50%, 100% { opacity: 0; }
@@ -440,6 +443,15 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       margin-left: 3px;
       border-bottom: 2px solid #5fd0ce;
       animation: piscarCursor 0.95s steps(1, end) infinite;
+    }
+
+    @keyframes piscarAviso3x {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .piscar-3 {
+      animation: piscarAviso3x 0.75s ease-in-out 0.25s 3;
     }
 
     /* Modais (Instruções, Sobre e Controle de Versão) */
@@ -473,7 +485,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }
 
     .modal-box.modal-sm {
-      max-width: 520px;
+      max-width: 540px;
     }
 
     .modal-box.modal-xs {
@@ -658,39 +670,65 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     button.btn {
       padding: 9px 14px;
       border-radius: 6px;
-      border: 1px solid transparent;
+      border: 1.5px solid transparent;
       font-size: 0.9rem;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
-      transition: background 0.15s, opacity 0.15s, color 0.15s, border-color 0.15s;
+      transition: background 0.15s, opacity 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.1s;
     }
 
     button.btn:disabled {
       opacity: 0.48;
       cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
     }
 
-    .btn-primary { background: var(--primary); color: #ffffff; }
-    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(8, 51, 53, 0.22);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      box-shadow: 0 3px 8px rgba(8, 51, 53, 0.3);
+      transform: translateY(-1px);
+    }
 
-    .btn-accent { background: var(--accent); color: #ffffff; }
-    .btn-accent:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(8, 51, 53, 0.22);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background: var(--accent-hover);
+      box-shadow: 0 3px 8px rgba(8, 51, 53, 0.3);
+      transform: translateY(-1px);
+    }
 
     .btn-outline {
-      background: var(--input-bg);
-      color: var(--heading);
-      border-color: var(--border);
+      background: var(--btn-sec-bg);
+      color: var(--btn-sec-text);
+      border-color: var(--btn-sec-border);
+      box-shadow: 0 1px 3px rgba(8, 51, 53, 0.14);
     }
-    .btn-outline:hover:not(:disabled) { background: var(--outline-hover); }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--btn-sec-hover-bg);
+      color: var(--btn-sec-hover-text);
+      border-color: var(--btn-sec-hover-border);
+      box-shadow: 0 3px 8px rgba(8, 51, 53, 0.26);
+      transform: translateY(-1px);
+    }
 
-    .btn-filtro-sel.ativo {
+    .btn-outline.btn-filtro-sel.ativo {
       background: var(--accent);
       color: #ffffff;
       border-color: var(--accent);
     }
-    .btn-filtro-sel.ativo:hover:not(:disabled) {
+    .btn-outline.btn-filtro-sel.ativo:hover:not(:disabled) {
       background: var(--accent-hover);
+      border-color: var(--accent-hover);
     }
 
     .btn-danger { background: var(--danger); color: #ffffff; }
@@ -718,17 +756,31 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     .info-pill {
       display: inline-block;
       margin-top: 8px;
-      padding: 6px 10px;
-      min-height: 32px;
+      padding: 7px 12px;
+      min-height: 34px;
       border-radius: 6px;
       background: var(--pill-bg);
-      font-size: 0.85rem;
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
       color: var(--text);
       word-break: break-word;
     }
 
-    .info-pill.ok { background: var(--ok-bg); color: var(--ok-text); }
-    .info-pill.warn { background: var(--warn-bg); color: var(--warn-text); }
+    .info-pill.ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1.5px solid var(--ok-border);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(8, 51, 53, 0.14);
+    }
+
+    .info-pill.warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid #d4a64a;
+      font-weight: 600;
+    }
+
     .info-pill.err {
       background: var(--err-bg);
       color: var(--err-text);
@@ -871,6 +923,26 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       margin-bottom: 10px;
     }
 
+    .proc-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .proc-count-box {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1.5px solid var(--ok-border);
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(8, 51, 53, 0.16);
+    }
+
     .small-muted {
       font-size: 0.82rem;
       color: var(--muted);
@@ -966,8 +1038,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         </svg>
       </div>
       <div id="subtituloApp" class="header-note">Otimizado para o uso no PJe - Processo Judicial Eletrônico - da Justiça Eleitoral</div>
-      <div id="avisoBetaApp" class="header-alert">Ferramenta em desenvolvimento - Versão Beta, open source (MIT), de uso gratuito</div>
-      <div id="avisoInconsistenciaApp" class="header-alert">Qualquer inconsistência pode ser relatada ao desenvolvedor para a respectiva solução</div>
+      <div id="avisoBetaApp" class="header-alert">Ferramenta de uso gratuito em desenvolvimento - Versão Beta, open source (MIT)</div>
+      <div id="avisoInconsistenciaApp" class="header-alert">Eventuais inconsistências podem ser identificadas</div>
     </div>
 
     <div class="header-actions">
@@ -1040,7 +1112,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
             <input type="file" id="inputArquivosPdf" class="hidden-input" accept="application/pdf,.pdf" multiple />
             <input type="file" id="inputPastaEntrada" class="hidden-input" webkitdirectory directory multiple />
           </div>
-          <div id="resumoEntradaDividir" class="info-pill err">Nenhum arquivo PDF selecionado</div>
+          <div id="resumoEntradaDividir" class="info-pill err piscar-3">Nenhum arquivo PDF selecionado</div>
         </div>
 
         <div class="box">
@@ -1058,7 +1130,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           <div class="btn-row">
             <button type="button" class="btn btn-outline" id="btnEscolherPastaSaida" data-i18n="btnEscolherPastaSaida">Escolher Pasta de Saída</button>
           </div>
-          <div id="resumoSaidaDividir" class="info-pill err">Nenhuma pasta de saída escolhida</div>
+          <div id="resumoSaidaDividir" class="info-pill err piscar-3">Nenhuma pasta de saída escolhida</div>
         </div>
       </div>
 
@@ -1167,8 +1239,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           pageTitle: "Fragmentador de Autos do PJe — Portátil Offline",
           tituloApp: "Fragmentador de Autos do PJe",
           subtituloApp: "Otimizado para o uso no PJe - Processo Judicial Eletrônico - da Justiça Eleitoral",
-          avisoBetaApp: "Ferramenta em desenvolvimento - Versão Beta, open source (MIT), de uso gratuito",
-          avisoInconsistenciaApp: "Qualquer inconsistência pode ser relatada ao desenvolvedor para a respectiva solução",
+          avisoBetaApp: "Ferramenta de uso gratuito em desenvolvimento - Versão Beta, open source (MIT)",
+          avisoInconsistenciaApp: "Eventuais inconsistências podem ser identificadas",
           btnInstrucoes: "Instruções",
           btnSobre: "Sobre",
           btnVersao: "Versão",
@@ -1207,10 +1279,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
             '<p>Ferramenta desenvolvida para uso offline, diretamente no navegador, de preferência Chrome ou Edge.</p>' +
             '<p>GitHub: <a href="https://github.com/danielrodrigves/fragmentador_pje" target="_blank" rel="noopener noreferrer" class="modal-link">https://github.com/danielrodrigves/fragmentador_pje</a></p>' +
             '<p>Projeto Open Source, distribuído sob a <strong>Licença MIT</strong>.</p>' +
+            '<p>A Licença MIT é uma licença permissiva de software livre que autoriza qualquer pessoa a usar, copiar, modificar, distribuir e aprimorar o código gratuitamente, para fins pessoais ou profissionais, desde que mantidos o aviso de autoria e o texto da licença, sem garantias expressas ou implícitas quanto ao funcionamento.</p>' +
             '<p style="margin-bottom: 0;">Idealizada por Daniel O. Rodrigues (Natal, RN, Brasil) e desenvolvida com IA.</p>',
           modalVersaoTitulo: "Controle de Versão",
           modalVersaoCorpo:
-            '<p style="margin-bottom: 0;"><strong>versão 1.1 (open beta) - 08_12_2026</strong></p>',
+            '<p style="margin-bottom: 0;"><strong>versão 1.2 (open beta) - 08_12_2026</strong></p>',
           tab1: "1. Fragmentar Autos Completos (PDF do PJe)",
           tab2: "2. Selecionar IDs de Pasta Já Fragmentada",
           tab1Box1Titulo: "1. Entrada (PDF ou Pasta com Autos do PJe)",
@@ -1258,7 +1331,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           logIntro: "Para usar, carregue os autos do PJe ou abra uma pasta já dividida.",
           libsFaltando: '<strong>Bibliotecas locais não encontradas:</strong> {lista}.<br>Verifique se a pasta <code>libs/</code> está ao lado deste arquivo ou abra o arquivo <code>FragmentadorPJe_portatil.html</code>.',
           procTitulo: "Processo {num}",
-          procResumo: " — {n} arquivo(s) ({pags} páginas)",
+          procResumo: "{n} arquivo(s) • {pags} páginas",
           btnSalvarTodosIds: "Salvar Todos os IDs",
           btnSalvarSelIds: "Salvar Selecionados (pasta selecionados)",
           labelColarIds: "Colar números de IDs para marcar automaticamente:",
@@ -1279,6 +1352,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           alertEscolhaPastaDireto: "Escolha primeiro a Pasta de Saída ou marque a opção 'Baixar como .ZIP'.",
           alertColeUmId: "Cole pelo menos um número de ID na caixa de texto.",
           alertMarqueUm: "Marque ao menos um arquivo na lista ou cole os números dos IDs desejados.",
+          permNegada: "Permissão de gravação negada pelo navegador/Windows.",
+          logFallbackZip: " (gerando .ZIP automaticamente)",
+          alertFallbackZip: "O Windows/navegador bloqueou a gravação direta na pasta ({msg}). Os arquivos serão baixados em .ZIP.",
           logLendo: "Iniciando leitura de: {nome}",
           logCanceladoUsuario: "Operação cancelada pelo usuário.",
           logExportCancelada: "Exportação cancelada pelo usuário.",
@@ -1316,8 +1392,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           pageTitle: "PJe Case File Splitter — Portable Offline",
           tituloApp: "PJe Case File Splitter",
           subtituloApp: "Optimized for use with PJe - Electronic Judicial Process - of the Brazilian Electoral Justice",
-          avisoBetaApp: "Tool under development - Beta Version, open source (MIT), free to use",
-          avisoInconsistenciaApp: "Any inconsistency may be reported to the developer for resolution",
+          avisoBetaApp: "Free tool under development - Beta Version, open source (MIT)",
+          avisoInconsistenciaApp: "Possible inconsistencies may be identified",
           btnInstrucoes: "Instructions",
           btnSobre: "About",
           btnVersao: "Version",
@@ -1356,10 +1432,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
             '<p>Tool developed for offline use, directly in the browser, preferably Chrome or Edge.</p>' +
             '<p>GitHub: <a href="https://github.com/danielrodrigves/fragmentador_pje" target="_blank" rel="noopener noreferrer" class="modal-link">https://github.com/danielrodrigves/fragmentador_pje</a></p>' +
             '<p>Open Source project, distributed under the <strong>MIT License</strong>.</p>' +
+            '<p>The MIT License is a permissive free software license that allows anyone to use, copy, modify, distribute, and improve the code free of charge, for personal or professional purposes, provided that the copyright notice and license text are preserved, with no express or implied warranties.</p>' +
             '<p style="margin-bottom: 0;">Conceived by Daniel O. Rodrigues (Natal, RN, Brazil) and developed with AI.</p>',
           modalVersaoTitulo: "Version Control",
           modalVersaoCorpo:
-            '<p style="margin-bottom: 0;"><strong>version 1.1 (open beta) - 08_12_2026</strong></p>',
+            '<p style="margin-bottom: 0;"><strong>version 1.2 (open beta) - 08_12_2026</strong></p>',
           tab1: "1. Split Full Case Files (PJe PDF)",
           tab2: "2. Select IDs from Already Split Folder",
           tab1Box1Titulo: "1. Input (PJe Case PDF or Folder)",
@@ -1407,7 +1484,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           logIntro: "To begin, load PJe case files or open an already split folder.",
           libsFaltando: '<strong>Local libraries not found:</strong> {lista}.<br>Make sure the <code>libs/</code> folder is next to this file or open <code>FragmentadorPJe_portatil.html</code>.',
           procTitulo: "Case {num}",
-          procResumo: " — {n} file(s) ({pags} pages)",
+          procResumo: "{n} file(s) • {pags} pages",
           btnSalvarTodosIds: "Save All IDs",
           btnSalvarSelIds: 'Save Selected ("selecionados" folder)',
           labelColarIds: "Paste ID numbers to check automatically:",
@@ -1428,6 +1505,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           alertEscolhaPastaDireto: "Choose an Output Folder first or select 'Download as .ZIP'.",
           alertColeUmId: "Paste at least one ID number in the text box.",
           alertMarqueUm: "Check at least one file in the list or paste the desired ID numbers.",
+          permNegada: "Write permission denied by the browser/Windows.",
+          logFallbackZip: " (generating .ZIP automatically)",
+          alertFallbackZip: "Windows/browser blocked direct folder writing ({msg}). Files will be downloaded as .ZIP.",
           logLendo: "Starting analysis of: {nome}",
           logCanceladoUsuario: "Operation canceled by user.",
           logExportCancelada: "Export canceled by user.",
@@ -1501,17 +1581,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         Object.keys(animacoesAtivas).forEach(function (id) {
           window.cancelarDigitacao(id, false);
         });
-        ["avisoBetaApp", "avisoInconsistenciaApp"].forEach(function (id) {
-          var el = document.getElementById(id);
-          if (el) el.classList.remove("piscar-7");
-        });
       }
 
-      function iniciarDigitacao(id, texto, atrasoMs, velocidadeMs, usarCursorTemporario, aoFinalizar) {
+      function iniciarDigitacao(id, texto, atrasoMs, velocidadeMs, usarCursorTemporario) {
         var el = document.getElementById(id);
         if (!el) return;
         window.cancelarDigitacao(id, false);
-        el.classList.remove("piscar-7");
         el.textContent = "";
 
         var reg = { el: el, texto: texto, timerInicio: null, timerPasso: null };
@@ -1530,7 +1605,6 @@ https://github.com/nodeca/pako/blob/main/LICENSE
               reg.timerPasso = null;
               if (usarCursorTemporario) el.classList.remove("digitando");
               delete animacoesAtivas[id];
-              if (typeof aoFinalizar === "function") aoFinalizar(el);
             }
           }, velocidadeMs);
         }, atrasoMs);
@@ -1603,7 +1677,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
         atualizarRotuloTema();
 
-        if (!animarBanner) {
+        if (animarBanner) {
+          var elEntInit = document.getElementById("resumoEntradaDividir");
+          var elSaiInit = document.getElementById("resumoSaidaDividir");
+          if (elEntInit) elEntInit.textContent = t("resumoEntradaInicial");
+          if (elSaiInit) elSaiInit.textContent = t("resumoSaidaInicial");
+        } else {
           cancelarTodasDigitacoes();
           var elTit = document.getElementById("tituloApp");
           var elSub = document.getElementById("subtituloApp");
@@ -1628,20 +1707,14 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         onChange: function (fn) { listenersIdioma.push(fn); }
       };
 
-      // Aplica textos estáticos iniciais e inicia o efeito datilografia
+      // Aplica textos iniciais e inicia datilografia apenas no banner e no log (mensagens vermelhas piscam 3x via CSS)
       aplicarIdioma(idiomaAtual, true);
 
       iniciarDigitacao("tituloApp", t("tituloApp"), 80, 44, true);
       iniciarDigitacao("subtituloApp", t("subtituloApp"), 550, 26, true);
-      iniciarDigitacao("avisoBetaApp", t("avisoBetaApp"), 1100, 24, true, function (el) {
-        el.classList.add("piscar-7");
-      });
-      iniciarDigitacao("avisoInconsistenciaApp", t("avisoInconsistenciaApp"), 1650, 24, true, function (el) {
-        el.classList.add("piscar-7");
-      });
-      iniciarDigitacao("resumoEntradaDividir", t("resumoEntradaInicial"), 950, 34, true);
-      iniciarDigitacao("resumoSaidaDividir", t("resumoSaidaInicial"), 1150, 34, true);
-      iniciarDigitacao("logIntroTexto", t("logIntro"), 1300, 30, false);
+      iniciarDigitacao("avisoBetaApp", t("avisoBetaApp"), 1100, 24, true);
+      iniciarDigitacao("avisoInconsistenciaApp", t("avisoInconsistenciaApp"), 1650, 24, true);
+      iniciarDigitacao("logIntroTexto", t("logIntro"), 1200, 30, false);
 
       if (btnIdioma) {
         btnIdioma.addEventListener("click", function () {
@@ -1740,9 +1813,6 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       let saidaBloqueadaFallback = false;
 
       if (!SUPORTA_FS_API) {
-        if (typeof window.cancelarDigitacao === "function") {
-          window.cancelarDigitacao("resumoSaidaDividir", false);
-        }
         document.getElementById("radioSaidaZip").checked = true;
         document.getElementById("radioSaidaPasta").disabled = true;
         document.getElementById("btnEscolherPastaSaida").disabled = true;
@@ -2395,11 +2465,56 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         };
       }
 
+      async function garantirPermissaoEscrita(dirHandle) {
+        if (dirHandle && typeof dirHandle.queryPermission === "function") {
+          let perm = await dirHandle.queryPermission({ mode: "readwrite" });
+          if (perm !== "granted" && typeof dirHandle.requestPermission === "function") {
+            perm = await dirHandle.requestPermission({ mode: "readwrite" });
+          }
+          if (perm !== "granted") {
+            throw new Error(t("permNegada"));
+          }
+        }
+      }
+
+      function encurtarNomeParaWindows(nomeArquivo, maxDesc) {
+        const m = nomeArquivo.match(/^(.*?\s-\sS\d{5}\s-\sID\s\d{5,12})\s*\((.+)\)(\.pdf)$/i);
+        if (m) {
+          if (maxDesc <= 0) return m[1] + m[3];
+          const curto = m[2].slice(0, maxDesc).replace(/[\s.\-_]+$/g, "");
+          return curto ? m[1] + " (" + curto + ")" + m[3] : m[1] + m[3];
+        }
+        const semExt = nomeArquivo.replace(/\.pdf$/i, "");
+        const lim = Math.max(24, maxDesc + 24);
+        return semExt.length > lim ? semExt.slice(0, lim).replace(/[\s.\-_]+$/g, "") + ".pdf" : nomeArquivo;
+      }
+
       async function gravarArquivoEmDiretorio(dirHandle, nomeArquivo, bytes) {
-        const fileHandle = await dirHandle.getFileHandle(nomeArquivo, { create: true });
-        const writable = await fileHandle.createWritable();
-        await writable.write(bytes);
-        await writable.close();
+        const candidatos = [nomeArquivo];
+        for (const lim of [32, 14, 0]) {
+          const enc = encurtarNomeParaWindows(nomeArquivo, lim);
+          if (!candidatos.includes(enc)) candidatos.push(enc);
+        }
+
+        let ultimoErro = null;
+        for (const nomeTentativa of candidatos) {
+          for (let tentativa = 0; tentativa < 3; tentativa++) {
+            try {
+              const fileHandle = await dirHandle.getFileHandle(nomeTentativa, { create: true });
+              const writable = await fileHandle.createWritable();
+              await writable.write(bytes);
+              await writable.close();
+              return nomeTentativa;
+            } catch (err) {
+              ultimoErro = err;
+              if (err && (err.name === "NotAllowedError" || err.name === "SecurityError")) {
+                throw err;
+              }
+              await new Promise((r) => setTimeout(r, 150));
+            }
+          }
+        }
+        throw ultimoErro;
       }
 
       async function exportarItensDoProcesso(processo, itensParaExportar, apenasSelecionados, modoSaida, dirSaidaHandle, cancelarRef) {
@@ -2421,58 +2536,80 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         });
 
         const nomePastaProc = processo.numeroProcesso + "_dividido";
-        let dirAlvo = null;
-        let zip = null;
-        let zipFolder = null;
+        let gravouDireto = false;
 
         if (modoSaida === "pasta") {
-          const dirProc = await dirSaidaHandle.getDirectoryHandle(nomePastaProc, { create: true });
-          dirAlvo = apenasSelecionados
-            ? await dirProc.getDirectoryHandle("selecionados", { create: true })
-            : dirProc;
-        } else {
-          zip = new JSZip();
-          zipFolder = apenasSelecionados
+          try {
+            await garantirPermissaoEscrita(dirSaidaHandle);
+            const dirProc = await dirSaidaHandle.getDirectoryHandle(nomePastaProc, { create: true });
+            const dirAlvo = apenasSelecionados
+              ? await dirProc.getDirectoryHandle("selecionados", { create: true })
+              : dirProc;
+
+            for (let i = 0; i < itensParaExportar.length; i++) {
+              if (cancelarRef.cancelado) throw new Error(t("logExportCancelada"));
+
+              const item = itensParaExportar[i];
+              const novoPdf = await PDFLib.PDFDocument.create();
+              const paginasCopiadas = await novoPdf.copyPages(pdfOrigem, item.paginas);
+              for (const pg of paginasCopiadas) {
+                novoPdf.addPage(pg);
+              }
+              const pdfBytes = await novoPdf.save();
+
+              await gravarArquivoEmDiretorio(dirAlvo, item.nomeArquivo, pdfBytes);
+              atualizarProgresso(
+                1,
+                ((i + 1) / itensParaExportar.length) * 100,
+                t("progSalvando", { i: i + 1, total: itensParaExportar.length, nome: item.nomeArquivo })
+              );
+              await cederFrame();
+            }
+
+            const destinoDesc = apenasSelecionados ? nomePastaProc + "/selecionados/" : nomePastaProc + "/";
+            log(t("logSalvosDir", { n: itensParaExportar.length, dest: destinoDesc }), "ok");
+            gravouDireto = true;
+          } catch (fsErr) {
+            if (cancelarRef.cancelado) throw fsErr;
+            log(t("logErroInterrupcao", { msg: fsErr.message }) + t("logFallbackZip"), "warn");
+            alert(t("alertFallbackZip", { msg: fsErr.message }));
+          }
+        }
+
+        if (!gravouDireto) {
+          const zip = new JSZip();
+          const zipFolder = apenasSelecionados
             ? zip.folder(nomePastaProc).folder("selecionados")
             : zip.folder(nomePastaProc);
-        }
 
-        for (let i = 0; i < itensParaExportar.length; i++) {
-          if (cancelarRef.cancelado) throw new Error(t("logExportCancelada"));
+          for (let i = 0; i < itensParaExportar.length; i++) {
+            if (cancelarRef.cancelado) throw new Error(t("logExportCancelada"));
 
-          const item = itensParaExportar[i];
-          const novoPdf = await PDFLib.PDFDocument.create();
-          const paginasCopiadas = await novoPdf.copyPages(pdfOrigem, item.paginas);
-          for (const pg of paginasCopiadas) {
-            novoPdf.addPage(pg);
-          }
-          const pdfBytes = await novoPdf.save();
+            const item = itensParaExportar[i];
+            const novoPdf = await PDFLib.PDFDocument.create();
+            const paginasCopiadas = await novoPdf.copyPages(pdfOrigem, item.paginas);
+            for (const pg of paginasCopiadas) {
+              novoPdf.addPage(pg);
+            }
+            const pdfBytes = await novoPdf.save();
 
-          if (modoSaida === "pasta") {
-            await gravarArquivoEmDiretorio(dirAlvo, item.nomeArquivo, pdfBytes);
-          } else {
             zipFolder.file(item.nomeArquivo, pdfBytes);
+            atualizarProgresso(
+              1,
+              ((i + 1) / itensParaExportar.length) * 95,
+              t("progSalvando", { i: i + 1, total: itensParaExportar.length, nome: item.nomeArquivo })
+            );
+            await cederFrame();
           }
 
-          atualizarProgresso(
-            1,
-            ((i + 1) / itensParaExportar.length) * 100,
-            t("progSalvando", { i: i + 1, total: itensParaExportar.length, nome: item.nomeArquivo })
-          );
-          await cederFrame();
-        }
-
-        if (modoSaida === "zip") {
           atualizarProgresso(1, 98, t("progGerandoZip"));
           await cederFrame();
           const blob = await zip.generateAsync({ type: "blob" });
           const sufixoZip = apenasSelecionados ? "_selecionados.zip" : "_dividido.zip";
           baixarBlob(blob, processo.numeroProcesso + sufixoZip);
           log(t("logZipGerado", { nome: processo.numeroProcesso + sufixoZip, n: itensParaExportar.length }), "ok");
-        } else {
-          const destinoDesc = apenasSelecionados ? nomePastaProc + "/selecionados/" : nomePastaProc + "/";
-          log(t("logSalvosDir", { n: itensParaExportar.length, dest: destinoDesc }), "ok");
         }
+
         atualizarProgresso(1, 100, t("progConcluido"));
       }
 
@@ -2508,9 +2645,6 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       }
 
       function definirArquivosEntrada(fileList) {
-        if (typeof window.cancelarDigitacao === "function") {
-          window.cancelarDigitacao("resumoEntradaDividir", false);
-        }
         entradaJaTentada = true;
         const filtrados = Array.from(fileList)
           .filter((f) => f.name.toLowerCase().endsWith(".pdf") && !REGEX_JA_DIVIDIDO.test(f.name))
@@ -2544,9 +2678,6 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       }
 
       function atualizarResumoSaidaDividir() {
-        if (typeof window.cancelarDigitacao === "function") {
-          window.cancelarDigitacao("resumoSaidaDividir", false);
-        }
         if (!SUPORTA_FS_API) {
           resumoSaidaDividir.textContent = t("resumoSaidaSemFS");
           resumoSaidaDividir.className = "info-pill warn";
@@ -2587,9 +2718,6 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           log(t("logPastaSaida", { nome: pastaSaidaHandle.name }), "ok");
         } catch (err) {
           if (err.name !== "AbortError") {
-            if (typeof window.cancelarDigitacao === "function") {
-              window.cancelarDigitacao("resumoSaidaDividir", false);
-            }
             saidaBloqueadaFallback = true;
             log(t("logErroSeletorPasta", { msg: err.message }), "warn");
             document.getElementById("radioSaidaZip").checked = true;
@@ -2618,8 +2746,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
           card.innerHTML =
             '<div class="proc-header">' +
-              '<div><strong>' + t("procTitulo", { num: proc.numeroProcesso }) + '</strong>' +
-              '<span class="small-muted">' + t("procResumo", { n: proc.itens.length, pags: proc.totalPaginas }) + '</span></div>' +
+              '<div class="proc-title-wrap">' +
+                '<strong>' + t("procTitulo", { num: proc.numeroProcesso }) + '</strong>' +
+                '<span class="proc-count-box">' + t("procResumo", { n: proc.itens.length, pags: proc.totalPaginas }) + '</span>' +
+              '</div>' +
               '<div class="btn-row" style="margin-top: 0;">' +
                 '<button type="button" class="btn btn-primary btn-exp-todos" data-proc="' + idxProc + '">' + t("btnSalvarTodosIds") + '</button>' +
                 '<button type="button" class="btn btn-accent btn-exp-sel" data-proc="' + idxProc + '">' + t("btnSalvarSelIds") + '</button>' +
@@ -3102,23 +3232,36 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
         btnExecutarCopiaAba2.disabled = true;
         try {
+          let copiouDireto = false;
+
           if (aba2Modo === "fs" && aba2DirHandle) {
-            const dirSelecionados = await aba2DirHandle.getDirectoryHandle("selecionados", { create: true });
-            for (let i = 0; i < escolhidos.length; i++) {
-              const item = escolhidos[i];
-              const file = await item.handle.getFile();
-              const bytes = new Uint8Array(await file.arrayBuffer());
-              await gravarArquivoEmDiretorio(dirSelecionados, item.nome, bytes);
-              atualizarProgresso(2, ((i + 1) / escolhidos.length) * 100, t("progCopiando", { i: i + 1, total: escolhidos.length, nome: item.nome }));
-              await cederFrame();
+            try {
+              await garantirPermissaoEscrita(aba2DirHandle);
+              const dirSelecionados = await aba2DirHandle.getDirectoryHandle("selecionados", { create: true });
+              for (let i = 0; i < escolhidos.length; i++) {
+                const item = escolhidos[i];
+                const file = await item.handle.getFile();
+                const bytes = new Uint8Array(await file.arrayBuffer());
+                await gravarArquivoEmDiretorio(dirSelecionados, item.nome, bytes);
+                atualizarProgresso(2, ((i + 1) / escolhidos.length) * 100, t("progCopiando", { i: i + 1, total: escolhidos.length, nome: item.nome }));
+                await cederFrame();
+              }
+              log(t("logCopiadosSel", { n: escolhidos.length, pasta: aba2NomePasta }), "ok");
+              copiouDireto = true;
+            } catch (fsErr) {
+              log(t("logErroCopiarSel", { msg: fsErr.message }) + t("logFallbackZip"), "warn");
+              alert(t("alertFallbackZip", { msg: fsErr.message }));
             }
-            log(t("logCopiadosSel", { n: escolhidos.length, pasta: aba2NomePasta }), "ok");
-          } else {
+          }
+
+          if (!copiouDireto) {
             const zip = new JSZip();
             const pastaZip = zip.folder("selecionados");
             for (let i = 0; i < escolhidos.length; i++) {
               const item = escolhidos[i];
-              const bytes = new Uint8Array(await item.file.arrayBuffer());
+              const fonte = item.file || (item.handle ? await item.handle.getFile() : null);
+              if (!fonte) continue;
+              const bytes = new Uint8Array(await fonte.arrayBuffer());
               pastaZip.file(item.nome, bytes);
               atualizarProgresso(2, ((i + 1) / escolhidos.length) * 100, t("progEmpacotando", { i: i + 1, total: escolhidos.length, nome: item.nome }));
               await cederFrame();
@@ -3134,6 +3277,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           atualizarProgresso(2, 100, t("progSelecaoConcluida"));
         } catch (err) {
           log(t("logErroCopiarSel", { msg: err.message }), "err");
+          alert(t("logErroCopiarSel", { msg: err.message }));
         } finally {
           btnExecutarCopiaAba2.disabled = false;
         }
